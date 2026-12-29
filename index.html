@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AAPTOTO888 GACOR</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080808;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 45px 20px 30px;
+  text-align: center;
+}
+
+header h1 {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: normal;
+  letter-spacing: 5px;
+}
+
+header p {
+  margin-top: 12px;
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: #777;
+}
+
+.line {
+  width: 35px;
+  height: 1px;
+  background: #555;
+  margin: 22px auto;
+}
+
+.subtitle {
+  text-align: center;
+  color: #888;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.album {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 14px 50px;
+}
+
+.gallery {
+  columns: 2;
+  column-gap: 10px;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  break-inside: avoid;
+  cursor: pointer;
+  overflow: hidden;
+  background: #171717;
+}
+
+.photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: 0.4s;
+}
+
+.photo:hover img {
+  opacity: 0.75;
+  transform: scale(1.02);
+}
+
+footer {
+  text-align: center;
+  color: #555;
+  font-size: 9px;
+  letter-spacing: 3px;
+  padding: 30px 10px;
+}
+
+/* IMAGE VIEWER */
+
+.viewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(0,0,0,.97);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.viewer img {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+.close {
+  position: absolute;
+  top: 15px;
+  right: 22px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 35px;
+  cursor: pointer;
+}
+
+@media (min-width: 700px) {
+  .gallery {
+    columns: 3;
+    column-gap: 16px;
+  }
+
+  .photo {
+    margin-bottom: 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>AAPTOTO888</h1>
+  <p>COLLECTION RAPI — 2026</p>
+  <div class="line"></div>
+</header>
+
+<p class="subtitle">A COLLECTION OF RAPI PEDO ANJING</p>
+
+<main class="album">
+  <div class="gallery">
+
+    <!-- GANTI URL FOTO DI BAWAH INI -->
+
+    <div class="photo">
+      <img src="https://u.pone.rs/pakfzyiv.png" onclick="openPhoto(this.src)">
+    </div>
+
+    <div class="photo">
+      <img src="https://u.pone.rs/xvwdtwqc.jpg" onclick="openPhoto(this.src)">
+    </div>
+
+    <div class="photo">
+      <img src="https://u.pone.rs/kclyxjts.jpg" onclick="openPhoto(this.src)">
+    </div>
+
+    <div class="photo">
+      <img src="https://u.pone.rs/ipeizqwb.jpg" onclick="openPhoto(this.src)">
+    </div>
+
+    <div class="photo">
+      <img src="https://u.pone.rs/lnuedonm.jpg" onclick="openPhoto(this.src)">
+    </div>
+
+    <div class="photo">
+      <img src="https://u.pone.rs/ipeizqwb.jpg" onclick="openPhoto(this.src)">
+    </div>
+
+    <div class="photo">
+      <img src="https://u.pone.rs/umcmwrpw.jpg" onclick="openPhoto(this.src)">
+    </div>
+
+    <div class="photo">
+      <img src="https://u.pone.rs/evmquiwy.jpg" onclick="openPhoto(this.src)">
+    </div>
+
+    <div class="photo">
+      <img src="https://u.pone.rs/bqmlrqgp.jpg" onclick="openPhoto(this.src)">
+    </div>
+
+    <div class="photo">
+      <img src="https://u.pone.rs/xsgybsnj.jpg" onclick="openPhoto(this.src)">
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  AAPTOTO888 © 2026
+</footer>
+
+<div class="viewer" id="viewer" onclick="closePhoto()">
+  <button class="close" onclick="closePhoto()">×</button>
+  <img id="bigPhoto" src="" alt="Preview">
+</div>
+
+<script>
+function openPhoto(url) {
+  document.getElementById("viewer").style.display = "flex";
+  document.getElementById("bigPhoto").src = url;
+}
+
+function closePhoto() {
+  document.getElementById("viewer").style.display = "none";
+}
+</script>
+
+</body>
+</html>
