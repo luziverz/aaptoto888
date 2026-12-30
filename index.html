@@ -64,6 +64,8 @@ header p {
   column-gap: 10px;
 }
 
+/* PHOTO */
+
 .photo {
   display: block;
   width: 100%;
@@ -86,6 +88,46 @@ header p {
   transform: scale(1.02);
 }
 
+/* VIDEO */
+
+.video {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  break-inside: avoid;
+  cursor: pointer;
+  overflow: hidden;
+  background: #171717;
+  position: relative;
+}
+
+.video video {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+}
+
+.video::after {
+  content: "▶";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0,0,0,.65);
+  border: 1px solid #777;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  padding-left: 3px;
+}
+
+/* FOOTER */
+
 footer {
   text-align: center;
   color: #555;
@@ -94,7 +136,7 @@ footer {
   padding: 30px 10px;
 }
 
-/* IMAGE VIEWER */
+/* IMAGE & VIDEO VIEWER */
 
 .viewer {
   display: none;
@@ -113,6 +155,16 @@ footer {
   object-fit: contain;
 }
 
+.viewer video {
+  max-width: 100%;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* CLOSE BUTTON */
+
 .close {
   position: absolute;
   top: 15px;
@@ -122,6 +174,7 @@ footer {
   color: white;
   font-size: 35px;
   cursor: pointer;
+  z-index: 1001;
 }
 
 @media (min-width: 700px) {
@@ -130,7 +183,8 @@ footer {
     column-gap: 16px;
   }
 
-  .photo {
+  .photo,
+  .video {
     margin-bottom: 16px;
   }
 }
@@ -150,7 +204,7 @@ footer {
 <main class="album">
   <div class="gallery">
 
-    <!-- GANTI URL FOTO DI BAWAH INI -->
+    <!-- PHOTO GALLERY -->
 
     <div class="photo">
       <img src="https://u.pone.rs/pakfzyiv.png" onclick="openPhoto(this.src)">
@@ -212,6 +266,27 @@ footer {
       <img src="https://u.pone.rs/odyphdfz.jpg" onclick="openPhoto(this.src)">
     </div>
 
+    <div class="photo">
+      <img src="https://u.pone.rs/ftztomdt.jpg" onclick="oprnPhoto(this.src)">
+    </div>
+
+
+    <!-- VIDEO GALLERY -->
+
+    <!-- GANTI LINK VIDEO DENGAN LINK MP4 KAMU -->
+
+    <div class="video" onclick="openVideo('https://u.pone.rs/odeqowqz.mp4')">
+      <video muted playsinline preload="metadata">
+        <source src="hhttps://u.pone.rs/odeqowqz.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div class="video" onclick="openVideo('https://u.pone.rs/odeqowqz.mp4')">
+      <video muted playsinline preload="metadata">
+        <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+      </video>
+    </div>
+
   </div>
 </main>
 
@@ -219,20 +294,80 @@ footer {
   AAPTOTO888 © 2026
 </footer>
 
-<div class="viewer" id="viewer" onclick="closePhoto()">
+
+<!-- IMAGE VIEWER -->
+
+<div class="viewer" id="imageViewer" onclick="closePhoto()">
   <button class="close" onclick="closePhoto()">×</button>
   <img id="bigPhoto" src="" alt="Preview">
 </div>
 
+
+<!-- VIDEO VIEWER -->
+
+<div class="viewer" id="videoViewer" onclick="closeVideo()">
+  <button class="close" onclick="closeVideo()">×</button>
+
+  <video
+    id="bigVideo"
+    controls
+    playsinline
+    onclick="event.stopPropagation()">
+  </video>
+</div>
+
+
 <script>
+
+/* PHOTO ZOOM */
+
 function openPhoto(url) {
-  document.getElementById("viewer").style.display = "flex";
+  document.getElementById("imageViewer").style.display = "flex";
   document.getElementById("bigPhoto").src = url;
 }
 
 function closePhoto() {
-  document.getElementById("viewer").style.display = "none";
+  document.getElementById("imageViewer").style.display = "none";
+  document.getElementById("bigPhoto").src = "";
 }
+
+
+/* VIDEO ZOOM */
+
+function openVideo(url) {
+  const viewer = document.getElementById("videoViewer");
+  const video = document.getElementById("bigVideo");
+
+  viewer.style.display = "flex";
+  video.src = url;
+  video.load();
+  video.play().catch(() => {});
+}
+
+
+/* VIDEO CLOSE */
+
+function closeVideo() {
+  const viewer = document.getElementById("videoViewer");
+  const video = document.getElementById("bigVideo");
+
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+
+  viewer.style.display = "none";
+}
+
+
+/* ESCAPE KEY */
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") {
+    closePhoto();
+    closeVideo();
+  }
+});
+
 </script>
 
 </body>
